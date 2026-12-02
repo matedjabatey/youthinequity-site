@@ -2,6 +2,7 @@
 // Cloudflare; every other request is rendered here from the /content files.
 import settings from "../content/settings.json";
 import hero from "../content/hero.json";
+import media from "../content/media.json";
 import mission from "../content/mission.json";
 import programs from "../content/programs.json";
 import events from "../content/events.json";
@@ -12,7 +13,7 @@ import smonii from "../content/smonii.json";
 import comingSoon from "../content/coming-soon.json";
 import { renderPage } from "./render.js";
 
-const content = { settings, hero, mission, programs, events, team, partners, join, smonii, comingSoon };
+const content = { settings, hero, media, mission, programs, events, team, partners, join, smonii, comingSoon };
 
 export default {
   async fetch(request) {

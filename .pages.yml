@@ -33,9 +33,30 @@ content:
       - { name: primary_button_link, label: Main button link, type: string }
       - { name: secondary_button_label, label: Second button text, type: string }
       - { name: secondary_button_link, label: Second button link, type: string }
+      - name: film_button_label
+        label: Film button text
+        type: string
+        description: The play button that scrolls to the Media section. Leave empty to hide it.
+
+  - name: media
+    label: "Home · 2. Media (video)"
+    type: file
+    path: content/media.json
+    fields:
+      - { name: show, label: Show this section, type: boolean, default: true }
+      - { name: eyebrow, label: Small label, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: subheading, label: Subheading, type: text }
+      - name: youtube_url
+        label: YouTube video link
+        type: string
+        description: "Paste the video's link (e.g. https://www.youtube.com/watch?v=...). Leave empty to show the coming-soon placeholder."
+      - { name: video_title, label: Video title (for screen readers), type: string }
+      - { name: placeholder_heading, label: Placeholder heading (shown until a video is added), type: string }
+      - { name: placeholder_text, label: Placeholder text, type: string }
 
   - name: mission
-    label: "Home · 2. Mission statement"
+    label: "Home · 3. Mission statement"
     type: file
     path: content/mission.json
     fields:
@@ -44,7 +65,7 @@ content:
       - { name: statement, label: Rest of the statement, type: text }
 
   - name: programs
-    label: "Home · 3. Programs"
+    label: "Home · 4. Programs"
     type: file
     path: content/programs.json
     fields:
@@ -68,7 +89,7 @@ content:
           - { name: featured, label: Highlight in purple, type: boolean }
 
   - name: events
-    label: "Home · 4. Events"
+    label: "Home · 5. Events"
     type: file
     path: content/events.json
     fields:
@@ -92,7 +113,7 @@ content:
           - { name: button_link, label: Button link, type: string, description: "e.g. #join or a registration link" }
 
   - name: team
-    label: "Home · 5. Team"
+    label: "Home · 6. Team"
     type: file
     path: content/team.json
     fields:
@@ -114,7 +135,7 @@ content:
           - { name: open_role, label: Position not filled yet (shows a + icon), type: boolean }
 
   - name: partners
-    label: "Home · 6. Partners"
+    label: "Home · 7. Partners"
     type: file
     path: content/partners.json
     fields:
@@ -136,7 +157,7 @@ content:
           - { name: link, label: Website (optional), type: string }
 
   - name: join
-    label: "Home · 7. Join us + newsletter"
+    label: "Home · 8. Join us + newsletter"
     type: file
     path: content/join.json
     fields:

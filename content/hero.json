@@ -6,5 +6,6 @@
   "primary_button_label": "Choose your pathway",
   "primary_button_link": "#programs",
   "secondary_button_label": "Get involved",
-  "secondary_button_link": "#join"
+  "secondary_button_link": "#join",
+  "film_button_label": "Catch the latest film"
 }

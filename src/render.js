@@ -32,6 +32,17 @@ const initials = (name) =>
 
 const visible = (section) => section && section.show !== false;
 
+// Accepts any normal YouTube link (watch?v=, youtu.be/, shorts/, embed/, live/) and returns the video ID.
+const youtubeId = (v) => {
+  const s = String(v ?? "").trim();
+  const m =
+    s.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/) ||
+    s.match(/^([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : "";
+};
+
+const PLAY_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
+
 function layout({ c, title, description, canonicalPath, body }) {
   const s = c.settings;
   const fullTitle = title ? `${title} · ${s.site_title}` : s.site_title;
@@ -112,8 +123,17 @@ function sectionHead(sec) {
 }
 
 function homeBody(c) {
-  const { hero, mission, programs, events, team, partners, join, settings } = c;
+  const { hero, media, mission, programs, events, team, partners, join, settings } = c;
   const out = [];
+  const filmButton =
+    visible(media) && hero.film_button_label
+      ? `
+      <a class="film-link" href="#media">
+        <span class="film-icon">${PLAY_ICON}</span>
+        <span>${esc(hero.film_button_label)}</span>
+        <span class="film-arrow" aria-hidden="true">↓</span>
+      </a>`
+      : "";
 
   out.push(`  <section class="hero">
     <div class="wrap hero-grid">
@@ -123,9 +143,28 @@ function homeBody(c) {
       <div class="hero-actions">
         ${hero.primary_button_label ? `<a class="btn" href="${href(hero.primary_button_link)}">${esc(hero.primary_button_label)}</a>` : ""}
         ${hero.secondary_button_label ? `<a class="btn btn-ghost" href="${href(hero.secondary_button_link)}">${esc(hero.secondary_button_label)}</a>` : ""}
+      </div>${filmButton}
+    </div>
+  </section>`);
+
+  if (visible(media)) {
+    const id = youtubeId(media.youtube_url);
+    const player = id
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(media.video_title || media.heading)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      : `<div class="video-placeholder">
+          <span class="play-circle">${PLAY_ICON}</span>
+          <p class="ph-title">${esc(media.placeholder_heading)}</p>
+          ${media.placeholder_text ? `<p class="ph-text">${esc(media.placeholder_text)}</p>` : ""}
+        </div>`;
+    out.push(`  <section id="media" class="media">
+    <div class="wrap">
+${sectionHead(media)}
+      <div class="video-frame">
+        ${player}
       </div>
     </div>
   </section>`);
+  }
 
   if (visible(mission)) {
     out.push(`  <div class="mission">
