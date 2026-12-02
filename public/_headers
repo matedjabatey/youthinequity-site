@@ -1,4 +1,10 @@
-/assets/*
+/assets/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/*.png
+  Cache-Control: public, max-age=604800
+/assets/uploads/*
   Cache-Control: public, max-age=604800
 /*
   X-Content-Type-Options: nosniff

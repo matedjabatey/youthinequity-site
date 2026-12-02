@@ -30,6 +30,8 @@ const initials = (name) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 
+import { ASSET_VERSION } from "./version.js";
+
 const visible = (section) => section && section.show !== false;
 
 // Accepts any normal YouTube link (watch?v=, youtu.be/, shorts/, embed/, live/) and returns the video ID.
@@ -76,7 +78,7 @@ function layout({ c, title, description, canonicalPath, body }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&f[]=clash-grotesk@500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/styles.css?v=${ASSET_VERSION}">
 </head>
 <body>
 
@@ -108,7 +110,7 @@ ${footLinks.map(([h, l]) => `      <a href="${h}">${l}</a>`).join("\n")}
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>
 `;
@@ -143,8 +145,10 @@ function homeBody(c) {
       <div class="hero-actions">
         ${hero.primary_button_label ? `<a class="btn" href="${href(hero.primary_button_link)}">${esc(hero.primary_button_label)}</a>` : ""}
         ${hero.secondary_button_label ? `<a class="btn btn-ghost" href="${href(hero.secondary_button_link)}">${esc(hero.secondary_button_label)}</a>` : ""}
-      </div>${filmButton}
-    </div>
+      </div>
+    </div>${filmButton ? `
+    <div class="wrap film-row">${filmButton}
+    </div>` : ""}
   </section>`);
 
   if (visible(media)) {
