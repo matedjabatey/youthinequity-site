@@ -36,7 +36,7 @@ content:
       - name: film_button_label
         label: Film button text
         type: string
-        description: The play button that scrolls to the Media section. Leave empty to hide it.
+        description: Button next to "Get involved" that scrolls to the Media section. Leave empty to hide it.
 
   - name: media
     label: "Home · 2. Media (video)"

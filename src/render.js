@@ -129,12 +129,7 @@ function homeBody(c) {
   const out = [];
   const filmButton =
     visible(media) && hero.film_button_label
-      ? `
-      <a class="film-link" href="#media">
-        <span class="film-icon">${PLAY_ICON}</span>
-        <span>${esc(hero.film_button_label)}</span>
-        <span class="film-arrow" aria-hidden="true">↓</span>
-      </a>`
+      ? `<a class="btn btn-ghost" href="#media">${esc(hero.film_button_label)}</a>`
       : "";
 
   out.push(`  <section class="hero">
@@ -145,10 +140,9 @@ function homeBody(c) {
       <div class="hero-actions">
         ${hero.primary_button_label ? `<a class="btn" href="${href(hero.primary_button_link)}">${esc(hero.primary_button_label)}</a>` : ""}
         ${hero.secondary_button_label ? `<a class="btn btn-ghost" href="${href(hero.secondary_button_link)}">${esc(hero.secondary_button_label)}</a>` : ""}
+        ${filmButton}
       </div>
-    </div>${filmButton ? `
-    <div class="wrap film-row">${filmButton}
-    </div>` : ""}
+    </div>
   </section>`);
 
   if (visible(media)) {
