@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker that serves youthinequity.ca
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "youthinequity-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}

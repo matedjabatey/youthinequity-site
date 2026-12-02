@@ -1,0 +1,28 @@
+{
+  "show": true,
+  "eyebrow": "Executive team",
+  "heading": "Built by youth, for youth.",
+  "members": [
+    {
+      "role": "President & Founder",
+      "name": "Maté Djabatey",
+      "bio": "Law and Business student at Toronto Metropolitan University.",
+      "photo": "",
+      "open_role": false
+    },
+    {
+      "role": "Programs Lead",
+      "name": "Designing the learning",
+      "bio": "Designing sessions that make complex topics clear and useful.",
+      "photo": "",
+      "open_role": true
+    },
+    {
+      "role": "Partnerships Lead",
+      "name": "Opening doors",
+      "bio": "Connecting students with organizations that broaden what’s possible.",
+      "photo": "",
+      "open_role": true
+    }
+  ]
+}

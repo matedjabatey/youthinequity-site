@@ -1,31 +1,30 @@
 # Youth in Equity website
 
-The static site for youthinequity.ca: plain HTML and CSS with no build step, hosted on Cloudflare Pages.
+The site for youthinequity.ca. It runs as a Cloudflare Worker, and every push to `main` redeploys it automatically.
 
+## Editing the site (no code)
+1. Go to **https://app.pagescms.org** and sign in with GitHub.
+2. Open **matedjabatey/youthinequity-site**.
+3. Pick a section from the sidebar (Top banner, Programs, Events, Team, …), edit it, and click **Save**.
+4. The live site updates about a minute later.
+
+Each section has a **Show this section** switch to hide it without deleting anything.
+Photos and logos you upload are stored in `public/assets/uploads/`.
+
+## How it's built
 ```
-index.html            Home page (programs, events, team, partners, join)
-smonii/index.html     /smonii
-coming-soon/index.html /coming-soon
-404.html              Not-found page
-assets/               styles.css, site.js, logo, favicon
-_headers              Cloudflare caching/security headers
+content/*.json        The text for each section (this is what the editor changes)
+.pages.yml            Defines the editor's fields for each section
+src/render.js         HTML templates that turn content into pages
+src/worker.js         Serves pages; redirects www → youthinequity.ca
+public/               CSS, JS, logo, favicon, uploads, robots.txt
+wrangler.jsonc        Cloudflare Worker config
 ```
 
-## Editing
-Edit the HTML in any text editor (or ask Claude) and push to `main`. Cloudflare redeploys automatically within about a minute.
+Local preview: `npm install && npm run dev`, then open http://localhost:8787
 
-## Newsletter
-Open `assets/site.js` and paste a free Formspree endpoint into `NEWSLETTER_ENDPOINT`
-(formspree.io → New form → copy the `https://formspree.io/f/...` URL). Until you do,
-the Subscribe button opens an email to info@youthinequity.ca.
-
-## Deploy on Cloudflare Pages (one-time)
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → pick this repo.
-2. Framework preset: **None**. Build command: *(leave empty)*. Build output directory: `/`. Click **Save and Deploy**.
-3. Check the preview at `<project>.pages.dev`.
-4. In the Pages project → **Custom domains** → add `youthinequity.ca`, then add `www.youthinequity.ca`.
-   - Cloudflare will offer to replace the existing DNS records that point to Framer. Accept.
-   - If it says a record already exists, go to **DNS → Records** and delete the old Framer
-     `A`/`CNAME` records for `@` and `www` first (they point to Framer IPs or `*.framer.app` hosts), then retry.
-5. Optional: to send `www` to the bare domain (or the reverse), add a Bulk Redirect or a Redirect Rule under **Rules**.
-6. Once the site loads from Cloudflare, remove the custom domain in Framer and cancel the Framer plan.
+## Cloudflare settings
+Workers & Pages → youthinequity-site → Settings → Build:
+- Build command: *(empty)*
+- Deploy command: `npx wrangler deploy` (no extra flags)
+- Custom domains: `youthinequity.ca` and `www.youthinequity.ca`

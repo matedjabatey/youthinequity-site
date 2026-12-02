@@ -1,14 +1,12 @@
-// ===== Newsletter setup =====
-// Paste your free Formspree endpoint here (https://formspree.io → New form → copy the URL),
-// e.g. "https://formspree.io/f/abcdwxyz". Until it's set, the form opens an email instead.
-const NEWSLETTER_ENDPOINT = "";
-const FALLBACK_EMAIL = "info@youthinequity.ca";
-// ============================
+// Newsletter settings come from the form's data attributes, which are set from
+// content/settings.json (editable in Pages CMS → Site settings).
 
 document.getElementById("year")?.replaceChildren(String(new Date().getFullYear()));
 
 const form = document.getElementById("newsletter-form");
 if (form) {
+  const NEWSLETTER_ENDPOINT = (form.dataset.endpoint || "").trim();
+  const FALLBACK_EMAIL = form.dataset.email || "info@youthinequity.ca";
   const note = form.querySelector(".form-note");
   const button = form.querySelector("button");
 

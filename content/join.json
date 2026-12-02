@@ -1,0 +1,15 @@
+{
+  "show": true,
+  "eyebrow": "Join us",
+  "heading": "Your next conversation could change your direction.",
+  "text": "Whether you’re a student, mentor, educator, or community partner, there’s a place for you in this work.",
+  "audiences": [
+    "Students",
+    "Mentors",
+    "Educators",
+    "Community partners"
+  ],
+  "newsletter_heading": "Stay in the loop.",
+  "newsletter_text": "Monthly opportunities, events, and resources for students across Canada.",
+  "newsletter_button": "Subscribe"
+}

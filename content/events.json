@@ -1,0 +1,16 @@
+{
+  "show": true,
+  "eyebrow": "Events",
+  "heading": "Learn together. Meet people who move you forward.",
+  "subheading": "Workshops, panels, and student-led gatherings that turn curiosity into confidence.",
+  "events": [
+    {
+      "date": "March 2027",
+      "location": "Toronto",
+      "title": "The Youth Equity Spring Summit",
+      "description": "A one-day gathering for real-world financial questions, honest career conversations, and new connections.",
+      "button_label": "Get updates",
+      "button_link": "#join"
+    }
+  ]
+}

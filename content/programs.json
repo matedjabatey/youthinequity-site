@@ -1,0 +1,32 @@
+{
+  "show": true,
+  "eyebrow": "Programs",
+  "heading": "Choose your pathway to equity.",
+  "subheading": "Three tracks. Start wherever you are.",
+  "programs": [
+    {
+      "title": "Financial Literacy with SMONII",
+      "description": "Learn to budget, save, and invest with SMONII, your Smart Money Mindset app.",
+      "link": "/smonii",
+      "link_label": "Explore SMONII",
+      "coming_soon": false,
+      "featured": true
+    },
+    {
+      "title": "Careers, Networks & Skills",
+      "description": "Prepare for your career path and build meaningful connections with professionals.",
+      "link": "/coming-soon",
+      "link_label": "Learn more",
+      "coming_soon": true,
+      "featured": false
+    },
+    {
+      "title": "Entrepreneurship",
+      "description": "Turn your ambitions into a tangible plan for success.",
+      "link": "/coming-soon",
+      "link_label": "Learn more",
+      "coming_soon": true,
+      "featured": false
+    }
+  ]
+}

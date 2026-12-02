@@ -226,3 +226,11 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, 0.
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Content-driven extras */
+.event-list { display: grid; gap: 20px; }
+.empty-note { color: var(--muted); }
+.avatar.photo { object-fit: cover; padding: 0; background: var(--bg-3); }
+.logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 36px; margin-top: 32px; }
+.logo-row img { height: 40px; width: auto; filter: grayscale(1) brightness(1.6); opacity: .8; transition: opacity .2s, filter .2s; }
+.logo-row a:hover img { opacity: 1; filter: none; }
