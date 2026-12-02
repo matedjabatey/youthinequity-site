@@ -274,5 +274,7 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, 0.
   .ig-footer { margin-left: auto; }
 }
 
-/* Thin divider between Media and the section after it (both share the same background) */
-.media + section { border-top: 1px solid var(--card-border); }
+/* Thin divider wherever two neighbouring sections share the same background
+   (e.g. Media → Programs, Events → Partners). Not under the top banner. */
+main > section.alt + section.alt,
+main > section:not(.alt):not(.hero) + section:not(.alt) { border-top: 1px solid var(--card-border); }
