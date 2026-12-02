@@ -255,3 +255,21 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, 0.
   .play-circle { width: 56px; height: 56px; }
   .ph-text { display: none; }
 }
+
+/* Instagram icon (header + footer) */
+.ig-link {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  color: #b56cff; filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.75));
+  transition: color .2s, filter .2s, transform .2s;
+}
+.nav a.ig-link, .ig-link { color: #b56cff; }
+.nav a.ig-link:hover, .ig-link:hover { color: #d8b4fe; filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.95)); transform: translateY(-1px); }
+.ig-link:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+.ig-header { margin-left: 16px; }
+.foot-links { align-items: center; }
+.ig-footer { margin-left: 8px; }
+@media (max-width: 640px) {
+  .ig-header { margin-left: 4px; }
+  .foot-links { flex-basis: 100%; }
+  .ig-footer { margin-left: auto; }
+}

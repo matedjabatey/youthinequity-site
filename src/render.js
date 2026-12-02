@@ -43,6 +43,14 @@ const youtubeId = (v) => {
   return m ? m[1] : "";
 };
 
+const IG_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>`;
+
+const igLink = (s, extra = "") => {
+  const u = String(s.instagram_url ?? "").trim();
+  if (!/^https:\/\//i.test(u)) return "";
+  return `<a class="ig-link${extra}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(s.site_title)} on Instagram">${IG_ICON}</a>`;
+};
+
 const PLAY_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
 
 function layout({ c, title, description, canonicalPath, body }) {
@@ -88,6 +96,7 @@ function layout({ c, title, description, canonicalPath, body }) {
     <nav class="nav" aria-label="Main">
 ${nav.map(([h, l]) => `      <a class="hide-sm" href="${h}">${l}</a>`).join("\n")}
       ${visible(c.join) ? `<a class="btn btn-sm" href="/#join">Join us</a>` : ""}
+      ${igLink(s, " ig-header")}
     </nav>
   </div>
 </header>
@@ -105,6 +114,7 @@ ${body}
     <nav class="foot-links" aria-label="Footer">
 ${footLinks.map(([h, l]) => `      <a href="${h}">${l}</a>`).join("\n")}
       <a href="mailto:${esc(s.contact_email)}">${esc(s.contact_email)}</a>
+      ${igLink(s, " ig-footer")}
     </nav>
     <p class="copyright">© <span id="year">${new Date().getFullYear()}</span> ${esc(s.footer_text)}</p>
   </div>
