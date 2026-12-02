@@ -273,3 +273,6 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, 0.
   .foot-links { flex-basis: 100%; }
   .ig-footer { margin-left: auto; }
 }
+
+/* Thin divider between Media and the section after it (both share the same background) */
+.media + section { border-top: 1px solid var(--card-border); }
