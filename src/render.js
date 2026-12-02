@@ -186,7 +186,7 @@ ${sectionHead(media)}
     const cards = (programs.programs || [])
       .map(
         (p, i) => `        <a class="card${p.featured ? " featured" : ""}" href="${href(p.link)}">
-          <span class="tag">${p.coming_soon ? "Coming soon" : "Available"}</span>
+          ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : (p.coming_soon !== undefined ? `<span class="tag">${p.coming_soon ? "Coming soon" : "Available"}</span>` : "")}
           <span class="num">${String(i + 1).padStart(2, "0")}</span>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.description)}</p>

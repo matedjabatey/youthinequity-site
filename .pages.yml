@@ -89,7 +89,7 @@ content:
           - { name: description, label: Description, type: text }
           - { name: link, label: Card link, type: string, description: "e.g. /smonii or /coming-soon" }
           - { name: link_label, label: Link text, type: string }
-          - { name: coming_soon, label: Show "Coming soon" tag, type: boolean }
+          - { name: tag, label: Tag in the corner, type: string, description: "e.g. In progress, Coming soon, Available, New. Leave empty for no tag." }
           - { name: featured, label: Highlight in purple, type: boolean }
 
   - name: events
