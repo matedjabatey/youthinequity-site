@@ -59,8 +59,37 @@ content:
       - { name: placeholder_heading, label: Placeholder heading (shown until a video is added), type: string }
       - { name: placeholder_text, label: Placeholder text, type: string }
 
+  - name: mauve
+    label: "Home · 3. Mauve (articles)"
+    type: file
+    path: content/mauve.json
+    fields:
+      - { name: show, label: Show Mauve (home section and article pages), type: boolean, default: true }
+      - { name: eyebrow, label: Name, type: string, description: "Shown as the big Mauve wordmark." }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: dive_in_label, label: Button text, type: string, description: "e.g. Dive In" }
+      - name: articles
+        label: Articles
+        description: The article at the TOP of this list is the one featured on the home page. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date}: {title}"
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: slug
+            label: Web address
+            type: string
+            description: "Becomes youthinequity.ca/mauve/your-text. Lowercase words with dashes. Leave empty to use the title."
+          - { name: date, label: Publish date, type: date }
+          - { name: author, label: Author, type: string }
+          - { name: excerpt, label: Short summary (shown under the title), type: text }
+          - { name: cover, label: Cover image (optional), type: image }
+          - { name: body, label: Article, type: rich-text }
+
   - name: mission
-    label: "Home · 3. Mission statement"
+    label: "Home · 4. Mission statement"
     type: file
     path: content/mission.json
     fields:
@@ -69,7 +98,7 @@ content:
       - { name: statement, label: Rest of the statement, type: text }
 
   - name: programs
-    label: "Home · 4. Programs"
+    label: "Home · 5. Programs"
     type: file
     path: content/programs.json
     fields:
@@ -93,7 +122,7 @@ content:
           - { name: featured, label: Highlight in purple, type: boolean }
 
   - name: events
-    label: "Home · 5. Events"
+    label: "Home · 6. Events"
     type: file
     path: content/events.json
     fields:
@@ -117,7 +146,7 @@ content:
           - { name: button_link, label: Button link, type: string, description: "e.g. #join or a registration link" }
 
   - name: team
-    label: "Home · 6. Team"
+    label: "Home · 7. Team"
     type: file
     path: content/team.json
     fields:
@@ -139,7 +168,7 @@ content:
           - { name: open_role, label: Position not filled yet (shows a + icon), type: boolean }
 
   - name: partners
-    label: "Home · 7. Partners"
+    label: "Home · 8. Partners"
     type: file
     path: content/partners.json
     fields:
@@ -161,7 +190,7 @@ content:
           - { name: link, label: Website (optional), type: string }
 
   - name: join
-    label: "Home · 8. Join us + newsletter"
+    label: "Home · 9. Join us + newsletter"
     type: file
     path: content/join.json
     fields:

@@ -31,6 +31,7 @@ const initials = (name) =>
     .join("");
 
 import { ASSET_VERSION } from "./version.js";
+import { articles, mauveSection, articleBody, indexBody } from "./mauve.js";
 
 const visible = (section) => section && section.show !== false;
 
@@ -53,7 +54,7 @@ const igLink = (s, extra = "") => {
 
 const PLAY_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
 
-function layout({ c, title, description, canonicalPath, body }) {
+function layout({ c, title, description, canonicalPath, body, ogImage, ogType }) {
   const s = c.settings;
   const fullTitle = title ? `${title} · ${s.site_title}` : s.site_title;
   const url = `https://youthinequity.ca${canonicalPath}`;
@@ -78,7 +79,8 @@ function layout({ c, title, description, canonicalPath, body }) {
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${esc(url)}">
-  <meta property="og:image" content="https://youthinequity.ca/assets/favicon.png">
+  <meta property="og:type" content="${ogType || "website"}">
+  <meta property="og:image" content="${esc(ogImage ? (ogImage.startsWith("/") ? "https://youthinequity.ca" + ogImage : ogImage) : "https://youthinequity.ca/assets/favicon.png")}">
   <meta name="theme-color" content="#05070d">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
@@ -135,7 +137,7 @@ function sectionHead(sec) {
 }
 
 function homeBody(c) {
-  const { hero, media, mission, programs, events, team, partners, join, settings } = c;
+  const { hero, media, mauve, mission, programs, events, team, partners, join, settings } = c;
   const out = [];
   const filmButton =
     visible(media) && hero.film_button_label
@@ -172,6 +174,11 @@ ${sectionHead(media)}
       </div>
     </div>
   </section>`);
+  }
+
+  if (visible(mauve)) {
+    const section = mauveSection(mauve);
+    if (section) out.push(section);
   }
 
   if (visible(mission)) {
@@ -325,6 +332,30 @@ function simplePage(p) {
 }
 
 export function renderPage(path, c) {
+  if (visible(c.mauve) && (path === "/mauve" || path.startsWith("/mauve/"))) {
+    const list = articles(c.mauve);
+    if (path === "/mauve") {
+      return {
+        status: 200,
+        html: layout({ c, title: c.mauve.eyebrow || "Mauve", description: c.mauve.tagline, canonicalPath: "/mauve", body: indexBody(c.mauve, list) }),
+      };
+    }
+    const a = list.find((x) => x.slug === path.slice("/mauve/".length));
+    if (a) {
+      return {
+        status: 200,
+        html: layout({
+          c,
+          title: a.title,
+          description: a.excerpt,
+          canonicalPath: `/mauve/${a.slug}`,
+          ogImage: a.cover,
+          ogType: "article",
+          body: articleBody(c.mauve, a, list),
+        }),
+      };
+    }
+  }
   switch (path) {
     case "/":
       return { status: 200, html: layout({ c, title: "", canonicalPath: "/", body: homeBody(c) }) };
@@ -356,4 +387,17 @@ export function renderPage(path, c) {
         }),
       };
   }
+}
+
+export function sitemap(c) {
+  const paths = ["/", "/smonii"];
+  if (visible(c.mauve)) {
+    const list = articles(c.mauve);
+    if (list.length) paths.push("/mauve", ...list.map((a) => `/mauve/${a.slug}`));
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `  <url><loc>https://youthinequity.ca${p}</loc></url>`).join("\n")}
+</urlset>
+`;
 }

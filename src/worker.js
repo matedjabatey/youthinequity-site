@@ -3,6 +3,7 @@
 import settings from "../content/settings.json";
 import hero from "../content/hero.json";
 import media from "../content/media.json";
+import mauve from "../content/mauve.json";
 import mission from "../content/mission.json";
 import programs from "../content/programs.json";
 import events from "../content/events.json";
@@ -11,9 +12,9 @@ import partners from "../content/partners.json";
 import join from "../content/join.json";
 import smonii from "../content/smonii.json";
 import comingSoon from "../content/coming-soon.json";
-import { renderPage } from "./render.js";
+import { renderPage, sitemap } from "./render.js";
 
-const content = { settings, hero, media, mission, programs, events, team, partners, join, smonii, comingSoon };
+const content = { settings, hero, media, mauve, mission, programs, events, team, partners, join, smonii, comingSoon };
 
 export default {
   async fetch(request) {
@@ -34,6 +35,10 @@ export default {
     if (path.length > 1 && path.endsWith("/")) {
       url.pathname = path.slice(0, -1);
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (path === "/sitemap.xml") {
+      return new Response(sitemap(content), { headers: { "Content-Type": "application/xml; charset=utf-8" } });
     }
 
     const { status, html } = renderPage(path, content);

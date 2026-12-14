@@ -1,0 +1,17 @@
+{
+  "show": true,
+  "eyebrow": "Mauve",
+  "tagline": "The Youth in Equity newsroom",
+  "dive_in_label": "Dive In",
+  "articles": [
+    {
+      "title": "Welcome to Mauve",
+      "slug": "welcome-to-mauve",
+      "date": "2026-12-14",
+      "author": "Youth in Equity",
+      "excerpt": "Introducing Mauve, our space for stories, ideas, and conversations about money, careers, and opportunity for young Canadians.",
+      "cover": "",
+      "body": "<p>Mauve is the Youth in Equity newsroom: a home for stories, ideas, and conversations about money, careers, and building opportunity as a young person in Canada.</p><h2>What you'll find here</h2><ul><li>Plain-language explainers on budgeting, saving, and investing</li><li>Conversations with students, mentors, and professionals</li><li>Updates on Youth in Equity programs and events</li></ul><p>Our first stories are on the way. Join the newsletter to hear when they land.</p>"
+    }
+  ]
+}

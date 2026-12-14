@@ -8,6 +8,10 @@ The site for youthinequity.ca. It runs as a Cloudflare Worker, and every push to
 3. Pick a section from the sidebar (Top banner, Programs, Events, Team, …), edit it, and click **Save**.
 4. The live site updates about a minute later.
 
+**Mauve articles:** open *Home · 3. Mauve (articles)*, add an article (title, date, summary, body), and drag it to the
+top of the list to feature it on the home page. Each article gets its own page at `/mauve/<web-address>`,
+and `/mauve` lists them all.
+
 Each section has a **Show this section** switch to hide it without deleting anything.
 Photos and logos you upload are stored in `public/assets/uploads/`.
 
@@ -16,6 +20,7 @@ Photos and logos you upload are stored in `public/assets/uploads/`.
 content/*.json        The text for each section (this is what the editor changes)
 .pages.yml            Defines the editor's fields for each section
 src/render.js         HTML templates that turn content into pages
+src/mauve.js          Mauve article pages + safe HTML filter for article text
 src/worker.js         Serves pages; redirects www → youthinequity.ca
 public/               CSS, JS, logo, favicon, uploads, robots.txt
 wrangler.jsonc        Cloudflare Worker config
