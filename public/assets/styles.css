@@ -379,3 +379,6 @@ main > section:not(.alt):not(.hero) + section:not(.alt) { border-top: 1px solid 
 
 .article { padding-bottom: 72px; }
 .article .more-stories { padding-bottom: 24px; }
+
+/* Keep button labels on one line */
+.btn { white-space: nowrap; }
