@@ -68,6 +68,8 @@ content:
       - { name: eyebrow, label: Name, type: string, description: "Shown as the big Mauve wordmark." }
       - { name: tagline, label: Tagline, type: string }
       - { name: dive_in_label, label: Button text, type: string, description: "e.g. Dive In" }
+      - { name: catalogue_label, label: Catalogue button text, type: string, description: "Button next to Dive In that opens the page of all articles. Leave empty to hide it." }
+      - { name: catalogue_heading, label: Catalogue page heading, type: string }
       - name: articles
         label: Articles
         description: The article at the TOP of this list is the one featured on the home page. Drag to reorder.

@@ -337,7 +337,7 @@ export function renderPage(path, c) {
     if (path === "/mauve") {
       return {
         status: 200,
-        html: layout({ c, title: c.mauve.eyebrow || "Mauve", description: c.mauve.tagline, canonicalPath: "/mauve", body: indexBody(c.mauve, list) }),
+        html: layout({ c, title: `${c.mauve.catalogue_heading || "Catalogue"} · ${c.mauve.eyebrow || "Mauve"}`, description: `Every article from ${c.mauve.eyebrow || "Mauve"}, ${String(c.mauve.tagline || "").trim()}.`, canonicalPath: "/mauve", body: indexBody(c.mauve, list) }),
       };
     }
     const a = list.find((x) => x.slug === path.slice("/mauve/".length));

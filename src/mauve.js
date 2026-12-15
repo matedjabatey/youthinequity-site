@@ -139,7 +139,9 @@ export function mauveSection(mauve) {
   const list = articles(mauve);
   if (!list.length) return "";
   const a = list[0];
-  const more = list.length > 1 ? `<a class="mauve-all" href="/mauve">All stories (${list.length}) →</a>` : "";
+  const catalogue = mauve.catalogue_label
+    ? `<a class="btn btn-ghost" href="/mauve">${esc(mauve.catalogue_label)}</a>`
+    : "";
   return `  <section id="mauve" class="mauve">
     <div class="wrap">
       <div class="mauve-card">
@@ -153,7 +155,7 @@ export function mauveSection(mauve) {
           ${a.excerpt ? `<p class="mauve-excerpt">${esc(a.excerpt)}</p>` : ""}
           <div class="mauve-actions">
             <a class="btn" href="/mauve/${esc(a.slug)}">${esc(mauve.dive_in_label || "Dive In")} ${ARROW}</a>
-            ${more}
+            ${catalogue}
           </div>
         </div>
       </div>
@@ -177,7 +179,7 @@ ${others.map((o) => storyItem(o)).join("\n")}
   return `  <article class="article">
     <header class="article-head">
       <div class="wrap narrow">
-        <a class="back-link" href="/#mauve">← ${esc(mauve.eyebrow || "Mauve")}</a>
+        <a class="back-link" href="/mauve">← ${esc(mauve.catalogue_heading || "Catalogue")}</a>
         <p class="eyebrow">${esc(mauve.eyebrow || "Mauve")}${mauve.tagline ? ` · ${esc(mauve.tagline)}` : ""}</p>
         <h1>${esc(a.title)}</h1>
         ${a.excerpt ? `<p class="lead">${esc(a.excerpt)}</p>` : ""}
@@ -205,15 +207,30 @@ function storyItem(a) {
           </a>`;
 }
 
-// /mauve — list of every article
+// /mauve — the catalogue: every article as a rounded square tile
 export function indexBody(mauve, list) {
-  return `  <section class="article-head mauve-index">
-    <div class="wrap narrow">
-      <a class="back-link" href="/">← Home</a>
-      <p class="eyebrow">${esc(mauve.tagline || "Stories")}</p>
-      <h1>${esc(mauve.eyebrow || "Mauve")}</h1>
-      <div class="story-list">
-${list.map((a) => storyItem(a)).join("\n") || `        <p class="empty-note">New stories are on the way.</p>`}
+  const tiles = list
+    .map(
+      (a, i) => `        <a class="tile tile-${i % 3}" href="/mauve/${esc(a.slug)}">
+          <span class="tile-top">
+            <span class="tile-num">${String(i + 1).padStart(2, "0")}</span>
+            ${a.date ? `<span class="tile-date">${esc(formatDate(a.date))}</span>` : ""}
+          </span>
+          <h2 class="tile-title">${esc(a.title)}</h2>
+          <span class="tile-read">Read ${ARROW}</span>
+        </a>`
+    )
+    .join("\n");
+  return `  <section class="catalogue">
+    <div class="wrap">
+      <a class="back-link" href="/#mauve">← ${esc(mauve.eyebrow || "Mauve")}</a>
+      <div class="catalogue-head">
+        <p class="eyebrow">${esc(mauve.eyebrow || "Mauve")}${mauve.tagline ? ` · ${esc(mauve.tagline)}` : ""}</p>
+        <h1>${esc(mauve.catalogue_heading || "Catalogue")}</h1>
+        <p class="catalogue-count">${list.length} ${list.length === 1 ? "article" : "articles"}</p>
+      </div>
+      <div class="tile-grid">
+${tiles || `        <p class="empty-note">New stories are on the way.</p>`}
       </div>
     </div>
   </section>`;
