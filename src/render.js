@@ -143,7 +143,7 @@ function homeBody(c) {
   const featured = visible(mauve) ? articles(mauve)[0] : null;
   const articleButton =
     featured && hero.article_button_label
-      ? `<a class="btn btn-ghost" href="/mauve/${esc(featured.slug)}">${esc(hero.article_button_label)}</a>`
+      ? `<a class="btn btn-ghost" href="#mauve">${esc(hero.article_button_label)}</a>`
       : "";
   const filmButton =
     visible(media) && hero.film_button_label
