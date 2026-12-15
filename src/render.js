@@ -61,6 +61,7 @@ function layout({ c, title, description, canonicalPath, body, ogImage, ogType })
   const desc = description || s.site_description;
 
   const nav = [
+    visible(c.media) && ["/#media", "Media"],
     visible(c.programs) && ["/#programs", "Programs"],
     visible(c.events) && ["/#events", "Events"],
     visible(c.team) && ["/#team", "Team"],
@@ -139,6 +140,11 @@ function sectionHead(sec) {
 function homeBody(c) {
   const { hero, media, mauve, mission, programs, events, team, partners, join, settings } = c;
   const out = [];
+  const featured = visible(mauve) ? articles(mauve)[0] : null;
+  const articleButton =
+    featured && hero.article_button_label
+      ? `<a class="btn btn-ghost" href="/mauve/${esc(featured.slug)}">${esc(hero.article_button_label)}</a>`
+      : "";
   const filmButton =
     visible(media) && hero.film_button_label
       ? `<a class="btn btn-ghost" href="#media">${esc(hero.film_button_label)}</a>`
@@ -153,6 +159,7 @@ function homeBody(c) {
         ${hero.primary_button_label ? `<a class="btn" href="${href(hero.primary_button_link)}">${esc(hero.primary_button_label)}</a>` : ""}
         ${hero.secondary_button_label ? `<a class="btn btn-ghost" href="${href(hero.secondary_button_link)}">${esc(hero.secondary_button_label)}</a>` : ""}
         ${filmButton}
+        ${articleButton}
       </div>
     </div>
   </section>`);

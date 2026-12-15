@@ -41,6 +41,10 @@ content:
         label: Film button text
         type: string
         description: Button next to "Get involved" that scrolls to the Media section. Leave empty to hide it.
+      - name: article_button_label
+        label: Article button text
+        type: string
+        description: Button that opens the newest Mauve article (the one at the top of the Mauve list). Leave empty to hide it.
 
   - name: media
     label: "Home · 2. Media (video)"

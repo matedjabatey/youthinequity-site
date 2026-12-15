@@ -7,5 +7,6 @@
   "primary_button_link": "#programs",
   "secondary_button_label": "Get involved",
   "secondary_button_link": "#join",
-  "film_button_label": "Catch the latest film"
+  "film_button_label": "Catch the latest film",
+  "article_button_label": "Read our new piece"
 }
