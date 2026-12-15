@@ -1,5 +1,6 @@
 // Mauve: the Youth in Equity newsroom. Articles live in content/mauve.json
-// (edited in Pages CMS → "Home · 2b. Mauve (articles)").
+// (edited in Pages CMS → "Home · 3. Mauve (articles)").
+import { marked } from "marked";
 
 const esc = (v) =>
   String(v ?? "")
@@ -43,6 +44,12 @@ export function formatDate(v) {
 export function readingTime(html) {
   const words = String(html ?? "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
+}
+
+// Article text from the editor can be Markdown (## headings, *italics*, - lists)
+// or HTML. Markdown is converted to HTML; HTML passes through. Then it is filtered.
+export function articleHtml(body) {
+  return sanitizeHtml(marked.parse(String(body ?? ""), { gfm: true, breaks: false }));
 }
 
 // ---------- Safe HTML for article bodies ----------
@@ -180,7 +187,7 @@ ${others.map((o) => storyItem(o)).join("\n")}
     ${cover ? `<div class="wrap narrow"><img class="article-cover" src="${cover}" alt=""></div>` : ""}
     <div class="wrap narrow">
       <div class="prose">
-${sanitizeHtml(a.body)}
+${articleHtml(a.body)}
       </div>
       <div class="article-end">
         <a class="btn btn-ghost" href="/#mauve">← Back to ${esc(mauve.eyebrow || "Mauve")}</a>
